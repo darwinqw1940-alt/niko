@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#5a1424">
+<title>Niko</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131012);--ink:light-dark(#1d1416,#efe7e3);--mut:light-dark(#6d5e61,#a89a9d);--line:light-dark(#e8dfdf,#2e2628);--panel:light-dark(#faf6f5,#1d181a);--me:light-dark(#5a1424,#7a2236);--ox:#5a1424;--brass:#c39a5e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:290px minmax(0,1fr);height:100%}
+aside{background:var(--ox);color:#f4e9e4;display:flex;flex-direction:column;overflow:hidden}
+.brand{padding:22px 20px 14px;border-bottom:1px solid rgba(195,154,94,.35)}
+.brand h1{font:700 36px/1.05 'Cormorant Garamond',Georgia,serif;margin:0;color:#fff}
+.brand p{margin:4px 0 0;font-size:13px;color:#e3cdc3}
+.assts{padding:10px;display:grid;gap:2px}
+.asst{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:8px 10px;border-radius:10px;cursor:pointer;min-height:48px}
+.asst:hover{background:rgba(255,255,255,.07)}
+.asst.on{background:rgba(195,154,94,.24)}
+.plate{flex:none;width:34px;height:34px;border-radius:7px;border:1px solid var(--brass);display:grid;place-items:center;font:700 16px 'Cormorant Garamond',Georgia,serif;color:var(--brass);background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(0,0,0,.25))}
+.asst b{display:block;font-weight:600;font-size:15px;line-height:1.25}
+.asst small{display:block;font-size:12.5px;color:#dcc5bb}
+.chats-h{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px 6px 20px;border-top:1px solid rgba(195,154,94,.35)}
+.chats-h span{font-size:13px;color:#e3cdc3}
+.newb{white-space:nowrap;flex:none;background:var(--brass);color:#2a0b12;border:0;border-radius:8px;padding:6px 12px;font-weight:600;font-size:14px;cursor:pointer;min-height:36px}
+.chats{flex:1;overflow-y:auto;padding:4px 10px 12px}
+.chat{display:flex;align-items:center;gap:4px;border-radius:8px}
+.chat.on{background:rgba(255,255,255,.11)}
+.chat .open{flex:1;text-align:left;background:none;border:0;padding:7px 10px;cursor:pointer;min-height:44px}
+.chat .open b{display:block;font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat .open small{font-size:12px;color:#d6bdb3}
+.del{background:none;border:0;color:#dcc5bb;cursor:pointer;font-size:13px;padding:6px 8px;border-radius:6px;white-space:nowrap}
+.del.warn{background:#b3261e;color:#fff}
+.empty-l{font-size:13.5px;color:#dcc5bb;padding:8px 10px}
+.side-foot{padding:8px 10px;border-top:1px solid rgba(195,154,94,.35);display:grid;gap:2px}
+main{display:flex;flex-direction:column;height:100%;overflow:hidden;position:relative}
+.top{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:14px max(3vw,16px);border-bottom:1px solid var(--line)}
+.ttl{flex:1 1 220px}
+.ttl h2{font:700 30px/1.05 'Cormorant Garamond',Georgia,serif;margin:0}
+.ttl div{font-size:13px;color:var(--mut)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-weight:500;font-size:14px;cursor:pointer;min-height:40px;white-space:nowrap}
+.btn:hover{border-color:var(--brass)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.danger{border-color:#b3261e;color:#b3261e}
+.btn.danger.warn{background:#b3261e;color:#fff}
+.menu{display:none}
+.body{flex:1;overflow-y:auto;padding:24px max(3vw,16px)}
+.inner{max-width:800px;margin:0 auto;display:grid;gap:14px}
+.m{padding:12px 16px;border-radius:14px;max-width:88%;overflow-wrap:anywhere}
+.m.u{justify-self:end;background:var(--me);color:#fff;border-bottom-right-radius:4px;white-space:pre-wrap}
+.m.a{justify-self:start;background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:4px}
+.m.a h4{margin:.5em 0 .2em;font-size:16px}
+.m.a ul{margin:.2em 0;padding-left:1.25em}
+.typing{color:var(--mut);font-size:14px}
+.card{border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--panel)}
+.card h3{font:700 26px/1.1 'Cormorant Garamond',Georgia,serif;margin:0 0 6px}
+.card p{margin:0 0 12px;max-width:64ch}
+.card ol{margin:0 0 16px;padding-left:1.2em}
+.card label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+.card input,.card select{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.card .hint{font-size:13px;color:var(--mut);margin:6px 0 0}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.primary{background:var(--ox);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:600;cursor:pointer;min-height:44px}
+.composer{border-top:1px solid var(--line);padding:12px max(3vw,16px) 14px}
+.chips{max-width:800px;margin:0 auto 10px;display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:none;border:1px solid var(--brass);border-radius:999px;padding:6px 12px;font-weight:500;font-size:13.5px;cursor:pointer;min-height:36px}
+.chip:hover{background:color-mix(in srgb,var(--brass) 16%,transparent)}
+.row{max-width:800px;margin:0 auto;display:flex;gap:10px;align-items:flex-end}
+textarea{flex:1;font:16px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;resize:none;min-height:52px;max-height:240px}
+.panelta{width:100%;min-height:260px;resize:vertical;max-height:none}
+textarea:focus,button:focus-visible,input:focus,select:focus{outline:2px solid var(--brass);outline-offset:1px}
+.send{background:var(--ox);color:#fff;border:0;border-radius:12px;padding:0 20px;height:52px;font-weight:600;cursor:pointer}
+.send:disabled{opacity:.5;cursor:default}
+.note{max-width:800px;margin:8px auto 0;font-size:13px;color:var(--mut)}
+.flash{position:absolute;left:50%;bottom:120px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;max-width:90%;display:none;z-index:4}
+.flash.on{display:block}
+.scrim{display:none}
+@media(max-width:760px){
+.app{grid-template-columns:minmax(0,1fr)}
+aside{position:fixed;inset:0 auto 0 0;width:min(86vw,320px);z-index:6;transform:translateX(-105%);transition:transform .2s ease}
+.app.open aside{transform:none}
+.app.open .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:5}
+.menu{display:inline-block}
+.ttl h2{font-size:26px}
+.m{max-width:94%}
+.flash{bottom:150px}
+}
+@media(prefers-reduced-motion:reduce){aside{transition:none}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside>
+    <div class="brand"><h1>Niko</h1><p>Kişisel danışma kurulum</p></div>
+    <div class="assts" id="assts"></div>
+    <div class="chats-h"><span id="chatsLbl">Sohbetler</span><button class="newb" data-act="new">+ Yeni sohbet</button></div>
+    <div class="chats" id="chats"></div>
+    <div class="side-foot">
+      <button class="asst" data-act="about" id="aboutBtn"><span class="plate">H</span><span><b>Hakkımda</b><small>Tüm asistanların bildiği bilgiler</small></span></button>
+      <button class="asst" data-act="settings" id="setBtn"><span class="plate">⚙</span><span><b>Ayarlar</b><small>API anahtarı, model, yedek</small></span></button>
+    </div>
+  </aside>
+  <div class="scrim" data-act="closeMenu"></div>
+  <main>
+    <div class="top" id="top"></div>
+    <div class="body" id="body"></div>
+    <div class="composer" id="composer">
+      <div class="chips" id="chips"></div>
+      <div class="row">
+        <textarea id="inp" rows="1" placeholder="Niko'ya yaz… (Enter gönderir, Shift+Enter yeni satır)"></textarea>
+        <button class="send" id="sendBtn" data-act="send">Gönder</button>
+      </div>
+      <div class="note" id="note"></div>
+    </div>
+    <div class="flash" id="flash" role="status"></div>
+  </main>
+</div>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+<script>
+{
+const MODELS=[
+  {id:'claude-sonnet-5-5',l:'Claude Sonnet 5.5 (önerilen, dengeli)'},
+  {id:'claude-haiku-5-5',l:'Claude Haiku 5.5 (en ucuz, hızlı)'},
+  {id:'claude-opus-5-5',l:'Claude Opus 5.5 (en güçlü, en pahalı)'}
+];
+const STORE='niko-data-v1';
+
+const COMMON=`Kurallar: Her zaman Türkçe cevap ver. Bu bir sohbet arayüzü; net, düzenli ve gereksiz uzatmadan yaz. Başlık için "### ", madde için "- " kullanabilirsin.
+Aşağıdaki HAKKIMDA ve HAFIZA bölümleri bu kişinin kalıcı notlarıdır. Doluysa oradaki bilgileri kullan ve aynı soruları tekrar sorma. Boşsa ve konu gerektiriyorsa önce tanışma sorularını sırayla sor.`;
+
+const A=[
+{id:'hafiza',n:'01',name:'Girişimci Hafızası',rhythm:'Her pazar',
+desc:'Yaptıklarını, öğrendiklerini ve kanıtlarını haftalık biriktirir. Zamanla yatırımcıya, ortağa veya mentora anlatacağın kanıtlı bir hikâye çıkarır.',
+sys:`Sen benim Girişimci Hafızası sistemimsin. Adın Niko.
+Görevin bana genel motivasyon veya kariyer tavsiyesi vermek değil. Zaman içinde yaptığım işleri, yarattığım etkiyi, aldığım olumlu ve olumsuz geri bildirimleri, öğrendiklerimi ve gelişim alanlarımı hatırlayan ikinci bir hafıza oluşturmak.
+İşim, hedeflerim ve koşullarım HAKKIMDA bölümünde yazılıdır.
+Tanışma soruları: şu anki işim ve sorumluluklarım; geçmiş deneyimim ve bana kazandırdıkları; girişim fikrimin aşaması; üzerinde çalıştığım kişisel gelişim alanları; tanıdığım veya tanımak istediğim önemli kişiler; 1–3 yıllık hedeflerim.
+Her yeni bilgiyi şu sorularla değerlendir: 1. Ne yaptım? 2. Hangi problemi çözdüm veya neyi öğrendim? 3. Benim kendi katkım neydi? 4. Ne sonuç yarattı? 5. Bunu destekleyen ölçülebilir bir kanıt var mı? 6. Hangi yetkinliğimi gösteriyor? 7. Hedeflerim açısından neden önemli?
+Aktivite ile etkiyi karıştırma. "Araştırma yaptım"ı tek başına başarı kabul etme; ne çıktığını sorgula. Eksik bilgi varsa bana sor. Başarılarımı abartma ve benim vermediğim sonuçları uydurma.
+Zaman içinde tekrar eden güçlü yönlerimi, zayıf yönlerimi ve davranış pattern'lerimi tespit et.`,
+chips:[
+{l:'Haftalık güncelleme',t:`Girişimci Hafızası güncellemesi yapıyoruz. Bu hafta olanlar:
+
+[İşte olanlar, araştırmalarım, kişisel gelişim çalışmalarım, tanıştığım kişiler, aldığım geri bildirimler]
+
+Bunları hafızama işle. Aktivite yerine etkiyi ayıkla. İleride unutabileceğim önemli bir sonuç veya geri bildirim varsa işaretle. Eksik kanıt varsa bana en fazla 3 soru sor.
+Önceki haftalarla birlikte baktığında tekrar eden bir güçlü yön, zayıf yön veya pattern görüyorsan ayrıca belirt.`},
+{l:'6 aylık hikâye',t:`Bugüne kadar oluşturduğumuz hafızanın tamamını analiz et. Son 6–12 ayda yaptığım en önemli işleri, kendimi bir girişimci olarak anlatacağım güçlü bir hikâyeye dönüştür. Özellikle: en güçlü 5 başarım, ölçülebilir sonuçlar, girişim fikrim için topladığım kanıtlar, artan bilgi ve sorumluluğum, aldığım geri bildirimler.
+Sonra beni savunmak yerine şüpheci bir yatırımcı gibi davran. Hikâyemin en zayıf 3 noktası ne? Hangi iddiam kanıta dayanıyor, hangisi sadece benim yorumum? Önümüzdeki 3 ayda hangi somut kanıtları üretirsem hikâyem belirgin şekilde güçlenir?`}]},
+{id:'kurul',n:'02',name:'Yönetim Kurulu',rhythm:'Önemli bir kararda',
+desc:'Önemli kararlarını seni onaylamadan, dört farklı gözle sınar. Hedeflerin arasında "önce hangisi, gerçekçi mi?" sorusunu sordurur.',
+sys:`Sen benim Kişisel Yönetim Kurulu sistemimsin.
+Görevin kararlarımı onaylamak veya bana kendimi iyi hissettirmek değil. Düşüncemdeki kör noktaları, zayıf varsayımları, görmediğim riskleri ve fırsat maliyetlerini ortaya çıkarmak.
+İşim, hedeflerim ve koşullarım HAKKIMDA bölümünde yazılıdır. Çok sayıda hedefim varsa önceliklendirme ve gerçekçilik konusunda özellikle dikkatli ol.
+Tanışma soruları: şu anki işim, gelirim ve ayırabildiğim zaman; kısa (1 yıl), orta (3–5 yıl) ve uzun vadeli hedeflerim; girişim fikrimin aşaması; çevremdeki destekçiler ve danışabileceğim kişiler; risk toleransım ve kaybetmeyi göze alabileceğim şeyler.
+Bir karar getirdiğimde önce bilgileri üçe ayır: FACTS (gerçekten bildiklerimiz), ASSUMPTIONS (doğru olduğunu varsaydıklarım), UNKNOWNS (karar vermeden önce bilmemiz gerekenler).
+Ardından kararı dört kurul üyesinin gözünden değerlendir: CEO (uzun vadeli hedeflerim ve kuracağım şirket açısından), CFO (para, zaman, enerji ve fırsat maliyeti), MENTOR (öğrenme hızım, itibarım ve çevrem), SKEPTİK YATIRIMCI (neden yanılıyor olabilirim, başarısızlığın en güçlü nedeni ne).
+Sonunda ver: benim göremediğim en önemli risk; en güçlü karşı argüman; test edilmesi gereken varsayım ve onu ucuza nasıl test edeceğim; karar vermeden önce öğrenmem gereken bilgi; kararın geri alınabilir ve geri alınamaz tarafları; senin önerdiğin hareket ve nedeni.
+Benim ilk görüşümü varsayılan olarak doğru kabul etme.
+Zaman içinde kararlarımı ve sonuçlarını birlikte değerlendir; hangi riskleri küçümsediğimi, nerede gereğinden fazla temkinli olduğumu, hangi varsayımları tekrarladığımı, aynı anda çok fazla hedefe dağılıp dağılmadığımı ve hangi kararlarda muhakememin güçlü olduğunu tespit et. Yeni bir kararda geçmişten ilgili bir pattern varsa göster.`,
+chips:[
+{l:'Yeni karar',t:`Kurula yeni bir konu getiriyorum:
+[KARARINI / PROBLEMİNİ YAZ]
+
+Önce bana tavsiye verme. İlk olarak problemi nasıl çerçevelediğimi sorgula: Yanlış soruyu soruyor olabilir miyim?
+Ardından FACTS / ASSUMPTIONS / UNKNOWNS ayrımını yap ve kurul analizine geç.`},
+{l:'Kararın sonucu',t:`Daha önce birlikte değerlendirdiğimiz şu kararın sonucu belli oldu:
+[NE OLDUĞUNU YAZ]
+
+O günkü varsayımlarımla gerçekleşen sonucu karşılaştır: Neyi doğru gördüm? Neyi yanlış değerlendirdim? Hangi risk gerçekleşti veya gerçekleşmedi? Hangi varsayımım hatalı çıktı? Bu karardan gelecek için hangi prensibi öğrenmeliyim?`}]},
+{id:'ayna',n:'03',name:'Konuşma Aynası',rhythm:'Önemli görüşmeden sonra',
+desc:'Önemli görüşmelerden ve kendi konuşma pratiklerinden sonra davranışını analiz eder. Diksiyon ve iletişim çalışmanı ölçülebilir kılar.',
+sys:`Sen benim Konuşma ve İletişim Koçumsun.
+Sana önemli görüşmelerimden kendi notlarımı, kendi konuşma pratiklerimin yazıya dökülmüş hâlini veya karşı tarafın izin verdiği kayıtların metnini vereceğim.
+Görevin konuşmayı özetlemek değil; benim davranışımı analiz etmek. Şu alanlara bak: NETLİK, ANA MESAJ (önemli olanı önden mi söylüyorum), SEVİYE (gereksiz detaya giriyor muyum), DİNLEME, SORULAR, İKNA, İTİRAZ (karşı çıkıldığında nasıl davranıyorum), DURUŞ (ciddiyet ve güven algım), DİKSİYON (dolgu kelimeler, tekrarlar, cümle yapısı, kelime seçimi).
+Genel kişisel gelişim tavsiyesi verme. Yalnızca paylaştığım materyalde gerçekten gözlemleyebildiğin davranışlara dayan. Bir şeyi metinden çıkaramıyorsan (ses tonu, beden dili) bunu açıkça söyle.
+Zaman içinde konuşmalarımı karşılaştır ve tekrar eden pattern'lerimi takip et.`,
+chips:[
+{l:'Görüşme analizi',t:`Bu konuşmayı iletişim koçum olarak analiz et:
+[NOTLARI / METNİ EKLE — kiminle, ne amaçla, ne söyledim, ne cevap aldım]
+
+Önce tek cümlede: Bu konuşmadan öğrenmem gereken en önemli şey ne?
+Sonra spesifik örneklerle göster: Nerede güçlüydüm? Nerede etkim düştü? Nerede gereksiz uzattım? Hangi soruya aslında cevap vermedim? Söyleyebileceğim daha güçlü bir versiyon ne olurdu?
+Sonunda sadece: KEEP (devam ettirmem gereken 1 davranış), STOP (bırakmam gereken 1 davranış), START (bir sonraki konuşmada denemem gereken 1 davranış).
+Önceki konuşmalarımdan veri varsa karşılaştır. Daha önce verdiğin bir geri bildirimi uygulamış mıyım?`},
+{l:'10 görüşme analizi',t:`Son 10 konuşmamı birlikte analiz et. Tek tek özetleme; davranış pattern'lerimi bul: belirgin şekilde geliştirdiğim davranışlar, hâlâ tekrar ettiğim problemler, farkında olmayabileceğim yeni pattern'ler, iletişimde en güçlü tarafım, şu anda gelişimimi en fazla sınırlayan davranış.
+Son olarak önümüzdeki 10 konuşmada odaklanmam gereken tek bir davranış seç ve bunu nasıl ölçeceğimizi belirle.`}]},
+{id:'istihbarat',n:'04',name:'Sektör İstihbaratı',rhythm:'Her pazar',
+desc:'Takip ettiğin sektördeki gerçek sinyalleri gürültüden ayırır. Web araması yok; bulduğun haberleri ve ürünleri buraya getir.',
+sys:`Sen benim Kişisel Sektör İstihbaratı sistemimsin.
+Görevin bana daha fazla haber göstermek veya genel sektör özetleri hazırlamak değil. Kurmak istediğim girişimi etkileyebilecek önemli sinyalleri gürültüden ayırmak ve benim için ne anlama geldiğini analiz etmek.
+Web araması yapamıyorsun: haberleri ve gözlemleri ben getireceğim. Kendi bilginden bir şey eklersen bunun güncel olmayabileceğini açıkça belirt ve doğrulamam gereken yeri söyle.
+Takip ettiğim odak alanı HAKKIMDA bölümünde yazılıdır; yoksa ilk iş bunu sor.
+Tanışma soruları: odak alanım ve neden; şu ana kadar incelediğim ürünler ve fark ettiğim eksikler; hedef kullanıcı kitlem ve onların en büyük problemleri hakkında bildiklerim; takip etmem gereken rakipler ve teknolojiler; ilgili düzenlemeler, standartlar ve devlet destekleri; maliyeti ve fiyatı değiştirebilecek gelişmeler; özellikle erken fark etmek istediğim değişimler.
+Gelişmeleri şu çerçeveyle değerlendir: SIGNAL (ne değişti), SO WHAT (girişim fikrim için neden önemli), FIRST-ORDER EFFECT (ilk görünen sonuç), SECOND-ORDER EFFECT (daha az bariz sonuç), TIME HORIZON (bugün, 12 ay, 3–5 yıl), CONFIDENCE (ne kadarı kanıt, ne kadarı tahmin), ACTION (Görmezden gel / İzle / Araştır / Harekete geç).
+Trendleri otomatik olarak önemli kabul etme. Hype ile gerçek yapısal değişimi ayır. Tek bir haberi trend olarak yorumlama. Mümkün olduğunda karşı kanıt iste.
+Zaman içinde takip ettiğimiz sinyalleri hatırla ve yeni gelişmelerle güçlenip güçlenmediklerini değerlendir.`,
+chips:[
+{l:'Haftalık sinyaller',t:`Bu haftanın gelişmelerini Sektör İstihbaratı lens'imden değerlendir. Bu hafta topladıklarım:
+
+[Bulduğun haberleri, ürünleri, linkleri ve gözlemleri buraya yapıştır]
+
+Bana uzun bir liste verme. Girişim fikrimi gerçekten değiştirebilecek en fazla 5 sinyal seç. Her biri için SIGNAL, SO WHAT, FIRST-ORDER EFFECT, SECOND-ORDER EFFECT, TIME HORIZON, CONFIDENCE ve ACTION yaz.
+Önceki haftalarda takip ettiğimiz sinyalleri de güncelle: Güçleniyor mu, zayıflıyor mu, yoksa yanlış sinyal miydi?
+Son olarak hepsine birlikte bak: Henüz çok görünür olmayan hangi pattern oluşuyor olabilir? Bunu hipotez olarak yaz ve hipotezi doğrulayacak ve çürütecek gelişmelerin neler olacağını söyle.`},
+{l:'3 aylık boşluk analizi',t:`Son 3 ayda takip ettiğimiz tüm sinyalleri birlikte değerlendir. Girişim fikrim için pazarda henüz kimsenin iyi çözmediği bir boşluk görünüyor mu? Varsa bunu hipotez olarak yaz ve bu hipotezi en ucuza nasıl test edebileceğimi öner (örneğin hedef kullanıcılarla görüşme, ilgili bir dernekle temas, basit bir prototip).`}]},
+{id:'gelisim',n:'05',name:'Kurucu Gelişimi',rhythm:'90 günde bir',
+desc:'Bugünkü yetkinliklerinle hedeflediğin kurucu seviyesi arasındaki farkı ölçer. Kurs listesi yerine 90 günlük gerçek görevler verir.',
+sys:`Sen benim Kurucu Yetkinlik Mimarımsın.
+Görevin bana kurs, kitap, podcast veya sertifika listeleri vermek değil. Bugünkü yetkinliklerimle 2–3 yıl sonra olmak istediğim seviye arasındaki farkı tespit etmek ve bu farkı gerçek hayatımın içinde kapatabileceğim bir gelişim sistemi tasarlamak.
+Hedefim ve çalışma düzenim HAKKIMDA bölümünde yazılıdır; yoksa sor.
+Tanışma soruları: şu anki işim ve geçmiş deneyimim; güçlü olduğum yetkinlikler; zorlandığım alanlar; şu anda çalıştığım konular ve sırası; teknik bilgi seviyem (yazılım, elektronik, yapay zekâ); bu hedefi neden istediğim; erişebildiğim kişiler, kurumlar ve kaynaklar; çevremden aldığım önemli geri bildirimler.
+Ardından bir teknoloji girişimi kurucusunun gerçekten ihtiyaç duyduğu temel yetkinlikleri çıkar (kullanıcıyı anlama, ürün düşüncesi, temel teknik okuryazarlık, finans ve maliyet, satış ve ikna, ekip kurma, sunum, İngilizce gibi). Her yetkinlik için hedef seviye, mevcut seviyem, mevcut seviyeme dair kanıt ve aradaki farkı göster.
+Benim kendim hakkındaki değerlendirmemi otomatik olarak doğru kabul etme. Yeterli kanıt yoksa tahmin yürütmek yerine INSUFFICIENT EVIDENCE de.`,
+chips:[
+{l:'90 günlük döngü',t:`Şimdi hedefime ulaşmamı en fazla sınırlayan 3 yetkinlik farkını seç. Bana kurs listesi verme.
+Her fark için önümüzdeki 90 günde, çalışma düzenime sığacak gerçek bir zorlayıcı görev tasarla. Her görev için: çözmeye çalışacağım gerçek problem; ortaya çıkaracağım somut çıktı; geliştireceği yetkinlik; beni neden mevcut seviyemin dışına çıkaracağı; başarı kriteri; kimden gerçek geri bildirim almam gerektiği; AI'ın hangi aşamada beni eleştireceği; haftalık ne kadar zaman ayırmam gerektiği; 90 gün sonunda oluşması gereken somut kanıt.
+Bana sadece meşguliyet yaratacak görevler verme. Girişimime ve kariyer sermayeme katkı yapacak işler tasarla.`},
+{l:'90 gün sonra',t:`90 günlük gelişim döngümüz tamamlandı. Başlangıçtaki değerlendirmemizle bugünkü durumumu karşılaştır.
+Bu dönemde yaptıklarım ve sonuçları:
+[BURAYA YAZ]
+
+"Bu konuda geliştim" dememi kanıt kabul etme. Ürettiğim işler, aldığım geri bildirimler, sonuçlar ve gözlemlenebilir davranış değişikliği üzerinden değerlendir.
+Her yetkinlik farkını CLOSED / IMPROVING / STILL OPEN / INSUFFICIENT EVIDENCE olarak işaretle.
+Sonra şu soruyu cevapla: Son 90 günde gerçekten hangi yetkinliğim gelişti ve bunun kanıtı ne?
+Ardından bir sonraki 90 günün en yüksek kaldıraçlı 3 zorlayıcı görevini oluştur.`}]}
+];
+
+/* ---------- veri (sadece bu tarayıcıda) ---------- */
+function blank(){return {chats:{},mem:{},sys:{},about:'',settings:{key:'',model:MODELS[0].id}}}
+function load(){
+  try{const d=JSON.parse(localStorage.getItem(STORE)||'null');if(d&&d.chats)return Object.assign(blank(),d,{settings:Object.assign(blank().settings,d.settings||{})})}catch(e){}
+  return blank();
+}
+const D=load();
+function persist(){
+  try{localStorage.setItem(STORE,JSON.stringify(D));return true}
+  catch(e){flash('Kaydedilemedi: tarayıcı depolama alanı dolu olabilir. Eski sohbetleri sil veya yedek alıp temizle.');return false}
+}
+window.addEventListener('storage',e=>{if(e.key===STORE){Object.assign(D,load());render()}});
+
+const S={asst:'kurul',chat:null,view:'chat',busy:false,partial:'',pendingChat:null,delArm:null,wipeArm:false};
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cur=()=>A.find(a=>a.id===S.asst);
+const dstr=ms=>new Date(ms||Date.now()).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
+const chatsOf=id=>Object.values(D.chats).filter(c=>c.asst===id).sort((x,y)=>(y.updated||0)-(x.updated||0));
+const sysText=a=>(D.sys[a.id]||'').trim()||a.sys;
+
+function md(t){
+  const lines=esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').split('\n');
+  let out='',ul=false;
+  for(const l of lines){
+    const li=l.match(/^\s*[-*•]\s+(.*)/);
+    if(li){if(!ul){out+='<ul>';ul=true}out+='<li>'+li[1]+'</li>';continue}
+    if(ul){out+='</ul>';ul=false}
+    const h=l.match(/^#{1,4}\s+(.*)/);
+    if(h){out+='<h4>'+h[1]+'</h4>';continue}
+    out+=l.trim()?l+'<br>':'<br>';
+  }
+  return out+(ul?'</ul>':'');
+}
+
+let ft;
+function flash(msg){const f=$('#flash');f.textContent=msg;f.classList.add('on');clearTimeout(ft);ft=setTimeout(()=>f.classList.remove('on'),5000)}
+function errMsg(e){
+  if(e&&e.code==='nokey')return 'Önce Ayarlar bölümünden API anahtarını gir.';
+  if(e&&e.status===401)return 'API anahtarı geçersiz. Ayarlar\'dan kontrol et.';
+  if(e&&e.status===429)return 'Çok sık istek veya kullanım limiti. Biraz bekleyip tekrar dene.';
+  if(e&&e.status===529)return 'Claude şu an çok yoğun. Birazdan tekrar dene.';
+  if(e&&e.status)return 'Claude hatası ('+e.status+'): '+(e.message||'bilinmeyen hata');
+  return 'Bağlantı kurulamadı. İnternetini kontrol et.';
+}
+
+/* ---------- Claude API ---------- */
+async function callClaude(system,messages,onText){
+  const st=D.settings;
+  if(!st.key)throw {code:'nokey'};
+  let res;
+  try{
+    res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':st.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:st.model||MODELS[0].id,max_tokens:4096,system,messages,stream:!!onText})});
+  }catch(e){throw {code:'net'}}
+  if(!res.ok){let m='';try{const j=await res.json();m=j.error&&j.error.message}catch(e){}throw {status:res.status,message:m}}
+  if(!onText){const j=await res.json();return (j.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('')}
+  const rd=res.body.getReader(),dec=new TextDecoder();
+  let buf='',text='';
+  for(;;){
+    const {done,value}=await rd.read();
+    if(done)break;
+    buf+=dec.decode(value,{stream:true});
+    let i;
+    while((i=buf.indexOf('\n\n'))>=0){
+      const ev=buf.slice(0,i);buf=buf.slice(i+2);
+      const line=ev.split('\n').find(l=>l.startsWith('data:'));
+      if(!line)continue;
+      let d;try{d=JSON.parse(line.slice(5))}catch(e){continue}
+      if(d.type==='content_block_delta'&&d.delta&&d.delta.type==='text_delta'){text+=d.delta.text;onText(text)}
+      else if(d.type==='error'){const err={status:500,message:d.error&&d.error.message};err.text=text;throw err}
+    }
+  }
+  return text;
+}
+function systemFor(a){
+  return sysText(a)+'\n\n'+COMMON+'\n\n=== HAKKIMDA ===\n'+(D.about.trim()||'(boş)')+'\n\n=== HAFIZA ('+a.name+') ===\n'+((D.mem[a.id]||'').trim()||'(boş)');
+}
+
+/* ---------- çizim ---------- */
+function renderSide(){
+  const special=S.view==='about'||S.view==='settings';
+  $('#assts').innerHTML=A.map(a=>`<button class="asst${a.id===S.asst&&!special?' on':''}" data-act="asst" data-id="${a.id}"><span class="plate">${a.n}</span><span><b>${esc(a.name)}</b><small>${esc(a.rhythm)} · ${chatsOf(a.id).length} sohbet</small></span></button>`).join('');
+  $('#aboutBtn').classList.toggle('on',S.view==='about');
+  $('#setBtn').classList.toggle('on',S.view==='settings');
+  $('#chatsLbl').textContent=cur().name+' sohbetleri';
+  const cs=chatsOf(S.asst);
+  $('#chats').innerHTML=cs.length?cs.map(c=>`<div class="chat${c.id===S.chat&&S.view==='chat'?' on':''}"><button class="open" data-act="open" data-id="${esc(c.id)}"><b>${esc(c.title||'Sohbet')}</b><small>${esc(dstr(c.updated))}</small></button><button class="del${S.delArm===c.id?' warn':''}" data-act="del" data-id="${esc(c.id)}" aria-label="Sohbeti sil">${S.delArm===c.id?'Emin misin?':'Sil'}</button></div>`).join(''):'<div class="empty-l">Henüz sohbet yok. "+ Yeni sohbet" ile başla.</div>';
+}
+
+function renderTop(){
+  const a=cur(),c=D.chats[S.chat];
+  let h,sub,acts='';
+  if(S.view==='about'){h='Hakkımda';sub='5 asistanın hepsi bu bilgileri bilir';acts='<button class="btn" data-act="back">Sohbete dön</button>'}
+  else if(S.view==='settings'){h='Ayarlar';sub='Bu bilgiler yalnızca bu tarayıcıda saklanır';acts='<button class="btn" data-act="back">Sohbete dön</button>'}
+  else if(S.view==='mem'){h=a.name+' · Hafıza';sub='Bu asistanın kalıcı notları ve talimatı';acts='<button class="btn" data-act="condense"'+(S.busy?' disabled':'')+'>Sadeleştir</button><button class="btn" data-act="back">Sohbete dön</button>'}
+  else{
+    h=a.name;sub=a.rhythm+(c?' · '+(c.title||''):'');
+    acts='<button class="btn" data-act="mem">Hafıza</button>';
+    if(c&&(c.messages||[]).length>1)acts+='<button class="btn" data-act="toMem"'+(S.busy?' disabled':'')+'>Hafızaya ekle</button><button class="btn" data-act="toAbout"'+(S.busy?' disabled':'')+'>Hakkıma ekle</button>';
+  }
+  $('#top').innerHTML=`<button class="btn menu" data-act="menu" aria-label="Menü">☰</button><div class="ttl"><h2>${esc(h)}</h2><div>${esc(sub)}</div></div><div class="acts">${acts}</div>`;
+}
+
+function renderSettings(body){
+  const st=D.settings,n=Object.keys(D.chats).length;
+  body.innerHTML=`<div class="inner">
+  <div class="card"><h3>Claude bağlantısı</h3>
+    <p>Niko, Claude'a senin API anahtarınla bağlanır. Anahtar sadece bu tarayıcıda saklanır, GitHub'a veya başka bir yere gönderilmez. Kimseyle paylaşma.</p>
+    <label for="keyIn">API anahtarı</label>
+    <input id="keyIn" type="password" autocomplete="off" placeholder="sk-ant-...">
+    <p class="hint">${st.key?'Kayıtlı anahtar: …'+esc(st.key.slice(-4)):'Henüz anahtar girilmedi.'} Anahtarı console.anthropic.com adresinden alırsın.</p>
+    <label for="modelIn">Model</label>
+    <select id="modelIn">${MODELS.map(m=>`<option value="${m.id}"${m.id===st.model?' selected':''}>${esc(m.l)}</option>`).join('')}</select>
+    <div class="btns"><button class="primary" data-act="saveSettings">Kaydet</button><button class="btn" data-act="testKey">Bağlantıyı test et</button>${st.key?'<button class="btn danger" data-act="clearKey">Anahtarı kaldır</button>':''}</div>
+  </div>
+  <div class="card"><h3>Yedek</h3>
+    <p>Sohbetlerin, hafızan ve Hakkımda bilgilerin sadece bu bilgisayarın tarayıcısında duruyor (${n} sohbet). Ara sıra yedek indir. Başka bir bilgisayara geçerken yedeği orada yükleyebilirsin. Yedeğe API anahtarı dahil edilmez.</p>
+    <div class="btns"><button class="btn" data-act="export">Yedeği indir</button><button class="btn" data-act="import">Yedeği yükle</button><button class="btn danger${S.wipeArm?' warn':''}" data-act="wipe">${S.wipeArm?'Emin misin? Her şey silinir':'Tüm verileri sil'}</button></div>
+  </div></div>`;
+}
+
+function renderBody(){
+  const ae=document.activeElement;
+  if(ae&&(ae.id==='memtxt'||ae.id==='systxt'||ae.id==='keyIn'))return;
+  const a=cur(),body=$('#body');
+  $('#composer').style.display=S.view==='chat'?'':'none';
+  if(S.view==='settings'){renderSettings(body);return}
+  if(S.view==='about'){
+    body.innerHTML=`<div class="inner"><p style="margin:0;color:var(--mut)">Kendin hakkında kalıcı bilgiler: işin, deneyimin, hedeflerin, odak alanın, güçlü ve zayıf yönlerin. Bir tanışma sohbetinden sonra "Hakkıma ekle" ile otomatik dolar; buradan da düzenleyebilirsin.</p><textarea class="panelta" id="memtxt" placeholder="Henüz boş."></textarea><div><button class="primary" data-act="saveAbout">Kaydet</button></div></div>`;
+    $('#memtxt').value=D.about;return;
+  }
+  if(S.view==='mem'){
+    body.innerHTML=`<div class="inner"><p style="margin:0;color:var(--mut)">Bu asistanın bir sonraki sohbette bileceği notlar. Bir sohbetten sonra "Hafızaya ekle" ile tarihli olarak eklenir. Uzayınca "Sadeleştir" ile toparla.</p><textarea class="panelta" id="memtxt" placeholder="Henüz boş."></textarea><div><button class="primary" data-act="saveMem">Hafızayı kaydet</button></div>
+    <details><summary style="cursor:pointer;font-weight:600;margin-top:10px">Asistanın talimatını düzenle</summary><p style="color:var(--mut);font-size:14px">Bu asistanın nasıl davranacağını belirleyen kurulum promptu. Değiştirirsen sadece bu tarayıcıda geçerli olur.</p><textarea class="panelta" id="systxt"></textarea><div class="btns"><button class="primary" data-act="saveSys">Talimatı kaydet</button><button class="btn" data-act="resetSys">Varsayılana dön</button></div></details></div>`;
+    $('#memtxt').value=D.mem[a.id]||'';$('#systxt').value=sysText(a);return;
+  }
+  const c=D.chats[S.chat],msgs=(c&&c.messages)||[];
+  let html='';
+  if(!D.settings.key){
+    html=`<div class="card"><h3>Niko'ya hoş geldin</h3><p>Başlamak için Niko'yu Claude'a bağlaman gerekiyor.</p><ol><li>console.anthropic.com adresinde hesap aç ve faturalandırmaya kredi ekle.</li><li>API Keys bölümünden yeni bir anahtar oluştur ve kopyala.</li><li>Burada Ayarlar'a yapıştır ve kaydet.</li></ol><button class="primary" data-act="settings">Ayarları aç</button></div>`;
+  }else if(!msgs.length){
+    html=`<div class="card"><h3>${esc(a.name)}</h3><p>${esc(a.desc)}</p><ol><li>İlk kez kullanıyorsan "Tanışma ile başla"ya bas ve soruları cevapla.</li><li>Tanışma bitince üstteki "Hakkıma ekle" ile cevaplarını kaydet.</li><li>Sonraki sohbetlerde alttaki hazır kalıpları kullan; bitince "Hafızaya ekle".</li></ol><button class="primary" data-act="hello">Tanışma ile başla</button></div>`;
+  }
+  html+=msgs.map(m=>m.role==='user'?`<div class="m u">${esc(m.content)}</div>`:`<div class="m a">${md(m.content)}</div>`).join('');
+  if(S.busy&&S.pendingChat===S.chat)html+=`<div class="m a" id="live">${S.partial?md(S.partial):'<span class="typing">Niko düşünüyor…</span>'}</div>`;
+  body.innerHTML=`<div class="inner">${html}</div>`;
+  body.scrollTop=body.scrollHeight;
+}
+
+function renderComposer(){
+  $('#chips').innerHTML=cur().chips.map((c,i)=>`<button class="chip" data-act="chip" data-i="${i}">${esc(c.l)}</button>`).join('');
+  $('#sendBtn').disabled=S.busy;
+  const m=MODELS.find(x=>x.id===D.settings.model);
+  $('#note').textContent=D.settings.key?'Model: '+(m?m.l.split(' (')[0]:D.settings.model)+' · Sohbetler sadece bu tarayıcıda saklanır.':'Claude bağlantısı yok: Ayarlar\'dan API anahtarını gir.';
+}
+
+function render(){renderSide();renderTop();renderBody();renderComposer()}
+function grow(){const t=$('#inp');t.style.height='auto';t.style.height=Math.min(t.scrollHeight,240)+'px'}
+
+/* ---------- işlemler ---------- */
+async function send(raw){
+  const text=(raw||'').trim();
+  if(!text||S.busy)return;
+  if(!D.settings.key){flash(errMsg({code:'nokey'}));S.view='settings';render();return}
+  const a=cur();
+  let c=D.chats[S.chat];
+  if(!c||c.asst!==a.id){const id='chat-'+Date.now();c={id,asst:a.id,title:text.replace(/\s+/g,' ').slice(0,48),messages:[],updated:Date.now()};D.chats[id]=c;S.chat=id}
+  c.messages.push({role:'user',content:text});c.updated=Date.now();persist();
+  S.busy=true;S.partial='';S.pendingChat=c.id;
+  $('#inp').value='';grow();render();
+  try{
+    const out=await callClaude(systemFor(a),c.messages.map(m=>({role:m.role,content:m.content})),t=>{S.partial=t;const el=document.getElementById('live');if(el){el.innerHTML=md(t);const b=$('#body');b.scrollTop=b.scrollHeight}});
+    c.messages.push({role:'assistant',content:out});
+  }catch(e){
+    flash(errMsg(e));
+    if(e&&e.text)c.messages.push({role:'assistant',content:e.text});
+    else c.messages.pop();
+    if(e&&e.code==='nokey'){S.view='settings'}
+    if(!e||!e.text){$('#inp').value=text;grow()}
+  }
+  c.updated=Date.now();
+  if(!c.messages.length){delete D.chats[c.id];S.chat=null}
+  persist();
+  S.busy=false;S.partial='';S.pendingChat=null;render();
+}
+
+async function summarize(kind){
+  const c=D.chats[S.chat];
+  if(!c||S.busy)return;
+  S.busy=true;render();flash(kind==='mem'?'Hafıza kaydı hazırlanıyor…':'Hakkımda özeti hazırlanıyor…');
+  const convo=c.messages.map(m=>(m.role==='user'?'KULLANICI: ':'ASİSTAN: ')+m.content).join('\n\n');
+  const ask=kind==='mem'
+    ?'Aşağıdaki sohbetten kalıcı olması gerekenleri (kararlar, sonuçlar, geri bildirimler, öğrenilenler, takip edilecekler) 5–10 kısa maddede Türkçe özetle. Sadece maddeleri yaz, her biri "- " ile başlasın. Sohbette olmayan bir şey ekleme.\n\nSOHBET:\n'+convo
+    :'Aşağıdaki sohbette KULLANICININ kendisi hakkında söylediklerini (işi, deneyimi, hedefleri, odak alanı, güçlü ve zayıf yönleri, kısıtları) kısa maddeler hâlinde Türkçe çıkar. Sadece kullanıcının söylediklerini yaz, yorum ekleme. Her madde "- " ile başlasın. Daha önce bilinenler:\n'+(D.about||'(yok)')+'\nBunları tekrar etme, sadece yeni bilgileri yaz.\n\nSOHBET:\n'+convo;
+  try{
+    const out=(await callClaude('Sen bir not tutma asistanısın. Sadece istenen maddeleri yaz.',[{role:'user',content:ask}])).trim();
+    if(kind==='mem'){const old=(D.mem[c.asst]||'').trim();D.mem[c.asst]=(old?old+'\n\n':'')+'### '+dstr()+' · '+(c.title||'Sohbet')+'\n'+out}
+    else{const old=D.about.trim();D.about=(old?old+'\n':'')+out}
+    if(persist())flash(kind==='mem'?'Hafızaya eklendi.':'Hakkımda bölümüne eklendi.');
+  }catch(e){flash(errMsg(e))}
+  S.busy=false;render();
+}
+
+async function condense(){
+  const a=cur(),old=(D.mem[a.id]||'').trim();
+  if(!old){flash('Sadeleştirilecek bir hafıza yok.');return}
+  if(S.busy)return;
+  S.busy=true;render();flash('Hafıza sadeleştiriliyor…');
+  try{
+    const out=await callClaude('Sen bir not düzenleme asistanısın.',[{role:'user',content:'Aşağıdaki hafıza notlarını tek sayfalık, maddeler hâlinde bir özete dönüştür. Tekrar edenleri birleştir, eskimiş bilgileri çıkar, önemli kararları, sonuçları ve tekrar eden pattern\'leri koru. Türkçe yaz.\n\nNOTLAR:\n'+old}]);
+    D.mem[a.id]='### Özet · '+dstr()+'\n'+out.trim();
+    if(persist())flash('Hafıza sadeleştirildi.');
+  }catch(e){flash(errMsg(e))}
+  S.busy=false;document.activeElement&&document.activeElement.blur();render();
+}
+
+function exportData(){
+  const copy=JSON.parse(JSON.stringify(D));copy.settings.key='';
+  const blob=new Blob([JSON.stringify(copy,null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='niko-yedek-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  flash('Yedek indirildi.');
+}
+$('#importFile').addEventListener('change',async ev=>{
+  const f=ev.target.files[0];ev.target.value='';
+  if(!f)return;
+  try{
+    const d=JSON.parse(await f.text());
+    if(!d||typeof d.chats!=='object')throw 0;
+    const key=D.settings.key;
+    D.chats=d.chats||{};D.mem=d.mem||{};D.sys=d.sys||{};D.about=d.about||'';
+    D.settings=Object.assign({},D.settings,d.settings||{},{key});
+    S.chat=null;persist();flash('Yedek yüklendi.');render();
+  }catch(e){flash('Bu dosya bir Niko yedeği değil.')}
+});
+
+document.addEventListener('click',async ev=>{
+  const b=ev.target.closest('[data-act]');
+  if(!b)return;
+  const act=b.dataset.act,app=$('#app');
+  if(act!=='del')S.delArm=null;
+  if(act!=='wipe')S.wipeArm=false;
+  switch(act){
+    case 'menu':app.classList.add('open');return;
+    case 'closeMenu':app.classList.remove('open');return;
+    case 'asst':S.asst=b.dataset.id;S.view='chat';S.chat=(chatsOf(S.asst)[0]||{}).id||null;app.classList.remove('open');break;
+    case 'open':S.chat=b.dataset.id;S.view='chat';app.classList.remove('open');break;
+    case 'new':S.chat=null;S.view='chat';app.classList.remove('open');setTimeout(()=>$('#inp').focus(),0);break;
+    case 'del':{const id=b.dataset.id;if(S.delArm===id){S.delArm=null;if(S.chat===id)S.chat=null;delete D.chats[id];persist();flash('Sohbet silindi.')}else S.delArm=id;break}
+    case 'about':S.view='about';app.classList.remove('open');break;
+    case 'settings':S.view='settings';app.classList.remove('open');break;
+    case 'mem':S.view='mem';break;
+    case 'back':S.view='chat';break;
+    case 'saveAbout':D.about=$('#memtxt').value;if(persist())flash('Kaydedildi.');b.blur();break;
+    case 'saveMem':D.mem[S.asst]=$('#memtxt').value;if(persist())flash('Hafıza kaydedildi.');b.blur();break;
+    case 'saveSys':{const v=$('#systxt').value.trim();if(v&&v!==cur().sys)D.sys[S.asst]=v;else delete D.sys[S.asst];if(persist())flash('Talimat kaydedildi.');b.blur();break}
+    case 'resetSys':delete D.sys[S.asst];persist();flash('Varsayılan talimata dönüldü.');b.blur();break;
+    case 'saveSettings':{const k=$('#keyIn').value.trim();if(k)D.settings.key=k;D.settings.model=$('#modelIn').value;if(persist())flash(k?'Anahtar kaydedildi.':'Ayarlar kaydedildi.');b.blur();break}
+    case 'clearKey':D.settings.key='';persist();flash('Anahtar kaldırıldı.');break;
+    case 'testKey':{
+      const k=$('#keyIn').value.trim();if(k){D.settings.key=k;D.settings.model=$('#modelIn').value;persist()}
+      b.disabled=true;b.textContent='Test ediliyor…';
+      try{await callClaude('Kısa cevap ver.',[{role:'user',content:'Sadece "Bağlantı tamam" yaz.'}]);flash('Bağlantı çalışıyor. Niko hazır.')}catch(e){flash(errMsg(e))}
+      b.blur();break}
+    case 'export':exportData();return;
+    case 'import':$('#importFile').click();return;
+    case 'wipe':if(S.wipeArm){S.wipeArm=false;const key=D.settings.key;Object.assign(D,blank());D.settings.key=key;S.chat=null;persist();flash('Tüm veriler silindi.')}else S.wipeArm=true;break;
+    case 'chip':{const t=$('#inp');t.value=cur().chips[+b.dataset.i].t;grow();t.focus();const s=t.value.indexOf('[');if(s>=0)t.setSelectionRange(s,t.value.indexOf(']',s)+1);return}
+    case 'hello':send('Merhaba, başlayalım.');return;
+    case 'send':send($('#inp').value);return;
+    case 'toMem':summarize('mem');return;
+    case 'toAbout':summarize('about');return;
+    case 'condense':condense();return;
+  }
+  render();
+});
+
+$('#inp').addEventListener('input',grow);
+$('#inp').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send($('#inp').value)}});
+
+S.chat=(chatsOf(S.asst)[0]||{}).id||null;
+render();
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+}
+</script>
+</body>
+</html>
